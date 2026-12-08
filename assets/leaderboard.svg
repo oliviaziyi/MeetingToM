@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1402" height="630" viewBox="19 95 1402 630" role="img" aria-label="MeetingToM benchmark results">
+<rect x="19" y="95" width="1402" height="630" fill="#FFFFFF"/>
+<rect x="379.0" y="108" width="287.14285714285717" height="62" rx="8" fill="#EAF1FA"/>
+<text x="522.5714285714286" y="132" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#315C89" text-anchor="middle" font-variant-numeric="tabular-nums">STATE</text>
+<text x="522.5714285714286" y="154" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#315C89" text-anchor="middle" font-variant-numeric="tabular-nums">Subject-level</text>
+<rect x="672.1428571428571" y="108" width="287.14285714285717" height="62" rx="8" fill="#E7F4F1"/>
+<text x="815.7142857142857" y="132" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#286E61" text-anchor="middle" font-variant-numeric="tabular-nums">YOU</text>
+<text x="815.7142857142857" y="154" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#286E61" text-anchor="middle" font-variant-numeric="tabular-nums">Dyadic-level</text>
+<rect x="965.2857142857143" y="108" width="433.7142857142858" height="62" rx="8" fill="#F0ECF8"/>
+<text x="1182.1428571428573" y="132" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#6E5297" text-anchor="middle" font-variant-numeric="tabular-nums">CONSENSUS</text>
+<text x="1182.1428571428573" y="154" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#6E5297" text-anchor="middle" font-variant-numeric="tabular-nums">Group-level</text>
+<rect x="38" y="108" width="331" height="62" rx="8" fill="#F1F4F7"/>
+<text x="55" y="146" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="650" fill="#334155" text-anchor="start" font-variant-numeric="tabular-nums">Model / reference</text>
+<text x="522.5714285714286" y="195" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#34465A" text-anchor="middle" font-variant-numeric="tabular-nums">T1 · Mental state</text>
+<text x="742.4285714285714" y="195" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#34465A" text-anchor="middle" font-variant-numeric="tabular-nums">T2.1 · Addressee</text>
+<text x="889.0" y="195" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#34465A" text-anchor="middle" font-variant-numeric="tabular-nums">T2.2 · Attitude</text>
+<text x="1108.857142857143" y="195" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#34465A" text-anchor="middle" font-variant-numeric="tabular-nums">T3.1 · Consensus</text>
+<text x="1328.7142857142858" y="195" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#34465A" text-anchor="middle" font-variant-numeric="tabular-nums">T3.2 · Dissenter</text>
+<text x="449.2857142857143" y="220" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#64748B" text-anchor="middle" font-variant-numeric="tabular-nums">Acc.</text>
+<text x="595.8571428571429" y="220" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#64748B" text-anchor="middle" font-variant-numeric="tabular-nums">Macro-F1</text>
+<text x="742.4285714285714" y="220" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#64748B" text-anchor="middle" font-variant-numeric="tabular-nums">Acc.</text>
+<text x="889.0" y="220" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#64748B" text-anchor="middle" font-variant-numeric="tabular-nums">Acc.</text>
+<text x="1035.5714285714287" y="220" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#64748B" text-anchor="middle" font-variant-numeric="tabular-nums">Acc.</text>
+<text x="1182.1428571428573" y="220" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#64748B" text-anchor="middle" font-variant-numeric="tabular-nums">Macro-F1</text>
+<text x="1328.7142857142858" y="220" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#64748B" text-anchor="middle" font-variant-numeric="tabular-nums">Cond. Acc.</text>
+<path d="M38 233H1402" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="50" y="256" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#6C7D90" text-anchor="start" font-variant-numeric="tabular-nums">REFERENCE BASELINES</text>
+<rect x="38" y="265" width="1364" height="46" rx="5" fill="#F5F7FA"/>
+<text x="52" y="294" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#334155" text-anchor="start" font-variant-numeric="tabular-nums">Chance-level baseline</text>
+<text x="449.2857142857143" y="295" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">14.29</text>
+<text x="595.8571428571429" y="295" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">14.29</text>
+<text x="742.4285714285714" y="295" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">16.67</text>
+<text x="889.0" y="295" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">25.00</text>
+<text x="1035.5714285714287" y="295" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">25.00</text>
+<text x="1182.1428571428573" y="295" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">25.00</text>
+<text x="1328.7142857142858" y="295" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">–</text>
+<rect x="38" y="314" width="1364" height="46" rx="5" fill="#EAF6EE"/>
+<text x="52" y="343" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="650" fill="#285A43" text-anchor="start" font-variant-numeric="tabular-nums">Protocol-informed human ref.</text>
+<text x="449.2857142857143" y="344" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#285A43" text-anchor="middle" font-variant-numeric="tabular-nums">86.33</text>
+<text x="595.8571428571429" y="344" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#285A43" text-anchor="middle" font-variant-numeric="tabular-nums">75.79</text>
+<text x="742.4285714285714" y="344" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#285A43" text-anchor="middle" font-variant-numeric="tabular-nums">86.00</text>
+<text x="889.0" y="344" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#285A43" text-anchor="middle" font-variant-numeric="tabular-nums">83.33</text>
+<text x="1035.5714285714287" y="344" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#285A43" text-anchor="middle" font-variant-numeric="tabular-nums">80.33</text>
+<text x="1182.1428571428573" y="344" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#285A43" text-anchor="middle" font-variant-numeric="tabular-nums">74.97</text>
+<text x="1328.7142857142858" y="344" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#285A43" text-anchor="middle" font-variant-numeric="tabular-nums">80.00</text>
+<text x="50" y="380" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#6C7D90" text-anchor="start" font-variant-numeric="tabular-nums">PROPRIETARY MODELS</text>
+<rect x="38" y="389" width="1364" height="46" rx="5" fill="#F8FAFC"/>
+<text x="52" y="418" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#334155" text-anchor="start" font-variant-numeric="tabular-nums">Gemini-3 Pro</text>
+<rect x="400.2857142857143" y="396" width="98" height="32" rx="5" fill="#DCEBFA"/>
+<text x="449.2857142857143" y="419" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#204D78" text-anchor="middle" font-variant-numeric="tabular-nums">59.00</text>
+<rect x="546.8571428571429" y="396" width="98" height="32" rx="5" fill="#DCEBFA"/>
+<text x="595.8571428571429" y="419" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#204D78" text-anchor="middle" font-variant-numeric="tabular-nums">30.39</text>
+<rect x="693.4285714285714" y="396" width="98" height="32" rx="5" fill="#DCEBFA"/>
+<text x="742.4285714285714" y="419" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#204D78" text-anchor="middle" font-variant-numeric="tabular-nums">74.33</text>
+<rect x="840.0" y="396" width="98" height="32" rx="5" fill="#DCEBFA"/>
+<text x="889.0" y="419" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#204D78" text-anchor="middle" font-variant-numeric="tabular-nums">51.67</text>
+<text x="1035.5714285714287" y="419" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">41.00</text>
+<text x="1182.1428571428573" y="419" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">27.88</text>
+<text x="1328.7142857142858" y="419" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">88.62</text>
+<rect x="38" y="438" width="1364" height="46" rx="5" fill="#FFFFFF"/>
+<text x="52" y="467" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#334155" text-anchor="start" font-variant-numeric="tabular-nums">GPT-4o</text>
+<text x="449.2857142857143" y="468" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">36.06</text>
+<text x="595.8571428571429" y="468" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">14.23</text>
+<text x="742.4285714285714" y="468" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">29.10</text>
+<text x="889.0" y="468" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">46.15</text>
+<text x="1035.5714285714287" y="468" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">21.28</text>
+<text x="1182.1428571428573" y="468" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">10.13</text>
+<text x="1328.7142857142858" y="468" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">58.73</text>
+<rect x="38" y="487" width="1364" height="46" rx="5" fill="#F8FAFC"/>
+<text x="52" y="516" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#334155" text-anchor="start" font-variant-numeric="tabular-nums">GPT-5</text>
+<text x="449.2857142857143" y="517" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">55.67</text>
+<text x="595.8571428571429" y="517" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">28.69</text>
+<text x="742.4285714285714" y="517" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">54.33</text>
+<text x="889.0" y="517" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">51.00</text>
+<rect x="986.5714285714287" y="494" width="98" height="32" rx="5" fill="#DCEBFA"/>
+<text x="1035.5714285714287" y="517" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#204D78" text-anchor="middle" font-variant-numeric="tabular-nums">43.33</text>
+<rect x="1133.1428571428573" y="494" width="98" height="32" rx="5" fill="#DCEBFA"/>
+<text x="1182.1428571428573" y="517" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#204D78" text-anchor="middle" font-variant-numeric="tabular-nums">36.57</text>
+<rect x="1279.7142857142858" y="494" width="98" height="32" rx="5" fill="#DCEBFA"/>
+<text x="1328.7142857142858" y="517" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#204D78" text-anchor="middle" font-variant-numeric="tabular-nums">90.77</text>
+<text x="50" y="553" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#6C7D90" text-anchor="start" font-variant-numeric="tabular-nums">OPEN-SOURCE MODELS</text>
+<rect x="38" y="562" width="1364" height="46" rx="5" fill="#FFFFFF"/>
+<text x="52" y="591" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#334155" text-anchor="start" font-variant-numeric="tabular-nums">Qwen2.5-VL-32B</text>
+<text x="449.2857142857143" y="592" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">55.50</text>
+<text x="595.8571428571429" y="592" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">26.57</text>
+<text x="742.4285714285714" y="592" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">37.00</text>
+<text x="889.0" y="592" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">47.67</text>
+<text x="1035.5714285714287" y="592" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">18.33</text>
+<text x="1182.1428571428573" y="592" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">12.52</text>
+<text x="1328.7142857142858" y="592" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">52.73</text>
+<rect x="38" y="611" width="1364" height="46" rx="5" fill="#F8FAFC"/>
+<text x="52" y="640" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#334155" text-anchor="start" font-variant-numeric="tabular-nums">Qwen3-VL-8B</text>
+<text x="449.2857142857143" y="641" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">42.17</text>
+<text x="595.8571428571429" y="641" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">23.74</text>
+<text x="742.4285714285714" y="641" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">37.67</text>
+<text x="889.0" y="641" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">47.67</text>
+<text x="1035.5714285714287" y="641" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">23.67</text>
+<text x="1182.1428571428573" y="641" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">14.15</text>
+<text x="1328.7142857142858" y="641" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">66.20</text>
+<rect x="38" y="660" width="1364" height="46" rx="5" fill="#FFFFFF"/>
+<text x="52" y="689" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#334155" text-anchor="start" font-variant-numeric="tabular-nums">Qwen3-VL-32B</text>
+<text x="449.2857142857143" y="690" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">38.00</text>
+<text x="595.8571428571429" y="690" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">19.89</text>
+<text x="742.4285714285714" y="690" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">64.67</text>
+<text x="889.0" y="690" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">48.67</text>
+<text x="1035.5714285714287" y="690" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">27.67</text>
+<text x="1182.1428571428573" y="690" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">16.30</text>
+<text x="1328.7142857142858" y="690" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle" font-variant-numeric="tabular-nums">74.70</text>
+<path d="M376.0 178V706" stroke="#DDE5EC" stroke-width="1"/>
+<path d="M669.1428571428571 178V706" stroke="#DDE5EC" stroke-width="1"/>
+<path d="M962.2857142857143 178V706" stroke="#DDE5EC" stroke-width="1"/>
+<path d="M38 712H1402" stroke="#CBD5E1" stroke-width="1.5"/>
+</svg>
