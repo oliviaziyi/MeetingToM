@@ -1,357 +1,251 @@
-# MeetingToM
 
-**MeetingToM: Evaluating Multimodal LLMs on Theory-of-Mind Reasoning in Multi-Party Meetings**
+<h1 align="center">MeetingToM: Evaluating Multimodal LLMs on Theory-of-Mind Reasoning in Multi-Party Meetings</h1>
 
-[Paper](https://arxiv.org/abs/2607.19235) · [Hugging Face](https://huggingface.co/datasets/OliviaWang1101/MeetingToM) · [Project Page](https://oliviaziyi.github.io/MeetingToM-Project-Page/)
+<p align="center">
+  <strong>EMNLP 2026 · Main Conference · Oral</strong>
+</p>
 
-MeetingToM is a multimodal benchmark for evaluating **Theory-of-Mind (ToM) reasoning in multi-party meetings**.
+<p align="center">
+  Ziyi Wang, Yuhang Wu, Dongxu Piao, Xingyu Liu, Tianhui Zhou, Miao Liu
+</p>
 
-Rather than focusing only on visual recognition or transcript understanding, MeetingToM evaluates whether multimodal large language models can reason about the evolving mental and social states of participants in realistic group interactions.
+<p align="center">
+  <a href="https://oliviaziyi.github.io/MeetingToM-Project-Page/">🌐 Project Page</a> &nbsp;·&nbsp;
+  <a href="https://aclanthology.org/2026.emnlp-main.586/">📄 Paper</a> &nbsp;·&nbsp;
+  <a href="https://arxiv.org/abs/2607.19235">📖 arXiv</a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/datasets/OliviaWang1101/MeetingToM">🤗 Dataset</a>
+</p>
 
-The benchmark covers three complementary levels of social reasoning:
+<p align="center">
+  <img src="./assets/teaser.png" width="95%" alt="MeetingToM">
+</p>
 
-- **Individual level:** how a participant's mental state changes over time.
-- **Interpersonal level:** who a speaker is addressing and what stance a participant expresses.
-- **Group level:** whether genuine consensus has emerged and whether a participant shows dissent or weak commitment.
-
-MeetingToM is constructed from meeting sessions in the **AMI Meeting Corpus**.
-
-> **Important:** MeetingToM does not redistribute AMI-derived video or audio.  
-> Users must obtain authorized access to the AMI Meeting Corpus separately and reconstruct benchmark media locally using the released metadata and reconstruction scripts.
-
----
-
-## Benchmark Overview
-
-MeetingToM contains three tasks:
-
-| Task | Source bundles | Evaluation records | Questions | Gold answers |
-|---|---:|---:|---|---:|
-| **STATE** | 300 | 600 | Q1: Mental state | 600 |
-| **YOU** | 300 | 300 | Q1: Addressee; Q2: Conversational stance | 600 |
-| **CONSENSUS** | 300 | 300 | Q1: Consensus quality; Q2: Dissenter | 600 |
-
-The complete benchmark contains **900 source bundles**, expanded into **1,200 evaluation records** with **1,800 gold answers**.
-
-For STATE, each source bundle contributes two independently evaluated 5-second clips. The same mental-state question is asked for both clips, and each released STATE record contains a single `Q1` answer.
+<p align="center">
+  <b>900</b> Source Bundles &nbsp;|&nbsp;
+  <b>1,200</b> Evaluation Records &nbsp;|&nbsp;
+  <b>1,800</b> Gold Answers
+</p>
 
 ---
 
-## Tasks
+## 🔥 News
 
-### STATE — Individual Mental-State Reasoning
+- **[2026.10]** 🎉 MeetingToM has been published at EMNLP 2026 (Main Conference, Oral). [Paper](https://aclanthology.org/2026.emnlp-main.586/)
+- **[2026.08.28]** 🚀 We released the MeetingToM benchmark, including annotations, media reconstruction scripts, evaluation code, and documentation.
+- **[2026.07.21]** 🌟 Our paper is now available on [arXiv](https://arxiv.org/abs/2607.19235).
 
-STATE evaluates whether a model can infer the mental state of a target participant from a short meeting clip.
+## 👀 About MeetingToM
 
-Each STATE evaluation record contains an independently evaluated **5-second clip** of the target participant together with the corresponding meeting audio.
+**MeetingToM** is a multimodal benchmark for evaluating Theory-of-Mind (ToM) reasoning in naturalistic multi-party meetings. It goes beyond visual recognition and dialogue understanding to examine whether multimodal large language models (MLLMs) can reason about participants' mental states, interpersonal relationships, and group dynamics.
 
-The model answers one mental-state question (`Q1`) for each record.
+A central challenge is **pseudo-consensus**: apparent agreement accompanied by subtle cues of dissent. MeetingToM examines such social phenomena through a three-level task hierarchy, drawing on verbal and non-verbal cues from the [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/).
 
-Each source bundle contributes two independent STATE evaluation records, producing **600 STATE records** in total.
+<p align="center">
+  <img src="./assets/task-overview.png" width="100%" alt="Overview of the three MeetingToM tasks">
+</p>
 
-### YOU — Addressee and Stance Reasoning
+| Level | Task | Questions | Records | Gold Answers |
+| :--- | :--- | :--- | ---: | ---: |
+| Subject | **STATE** | Mental state | 600 | 600 |
+| Dyadic | **YOU** | Addressee; conversational stance | 300 | 600 |
+| Group | **CONSENSUS** | Consensus quality; dissenter | 300 | 600 |
+| | **Total** | | **1,200** | **1,800** |
 
-YOU evaluates interpersonal reasoning between participants.
+Each task contains 300 source bundles. STATE contributes two independently evaluated 5-second clips per bundle, while YOU and CONSENSUS each contribute two questions per record.
 
-#### Q1 — Addressee
+## 📦 Dataset
 
-The model determines who the current speaker appears to be addressing.
+The benchmark annotations are available on [Hugging Face](https://huggingface.co/datasets/OliviaWang1101/MeetingToM) and in this repository:
 
-Q1 uses the AMI **Corner** camera view.
+- [STATE](data/state.jsonl)
+- [YOU](data/you.jsonl)
+- [CONSENSUS](data/consensus.jsonl)
 
-#### Q2 — Conversational Stance
+Each JSONL record contains benchmark identifiers, questions and answer options (`questions`), and adjudicated reference labels (`answers`).
 
-The model determines the stance expressed by the relevant participant.
+The [reconstruction metadata](metadata/reconstruction.jsonl) provides one corresponding media specification per evaluation record, without gold answers.
 
-Q2 uses a **2×2 close-up mosaic** containing the four participant close-up views.
+> [!IMPORTANT]
+> MeetingToM does not redistribute AMI-derived video, audio, or standalone transcripts. Users must obtain authorised access to AMI separately and reconstruct the benchmark inputs locally. See [License](#license) for details.
 
-Q1 and Q2 refer to the same underlying temporal window.
+## 💻 Evaluate Your Model
 
-### CONSENSUS — Group Consensus and Dissent
+### Step 1. Get the Benchmark
 
-CONSENSUS evaluates group-level social reasoning.
+Clone this repository:
 
-#### Q1 — Consensus Quality
+```bash
+git clone https://github.com/oliviaziyi/MeetingToM.git
+cd MeetingToM
+```
 
-The model determines the quality of consensus currently displayed by the group.
+Obtain the required video and `Mix-Headset` audio files from the [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/).
 
-#### Q2 — Dissenter
+For transcript-conditioned experiments, obtain the official AMI manual annotations.
 
-The model identifies the participant showing weak buy-in or hidden disagreement when appropriate.
+Media reconstruction requires Python 3 and FFmpeg. The evaluator uses only the Python standard library.
 
-Both questions use the same **2×2 close-up mosaic** and refer to the same temporal window.
+### Step 2. Reconstruct the Media
 
----
+```bash
+python scripts/reconstruct.py \
+  --ami_root /path/to/AMI \
+  --audio_root /path/to/audio \
+  --metadata metadata/reconstruction.jsonl \
+  --output_dir /path/to/reconstructed_media \
+  --all
+```
 
-## Repository Structure
+Use `--id <evaluation_id>` instead of `--all` to reconstruct a single record.
+
+See the [reconstruction notes](#reconstruction-notes) for the expected AMI directory layout and media specifications.
+
+### Step 3. Run Inference
+
+Run your model on the reconstructed inputs using the [evaluation prompts](prompts/evaluation.md).
+
+For transcript-conditioned experiments, align the official AMI annotations using `session_id` and `source_window`.
+
+Save model predictions in JSONL files using the following naming convention:
+
+```text
+<model>_<task>_<variant>.jsonl
+```
+
+Supported task names are `state`, `you`, and `consensus`. Prompting variants include `noprompt`, `cot`, and `eot`.
+
+For example:
+
+```text
+predictions/
+├── mymodel_state_noprompt.jsonl
+├── mymodel_you_noprompt.jsonl
+└── mymodel_consensus_noprompt.jsonl
+```
+
+Example prediction records:
+
+**STATE**
+
+```json
+{"metadata":{"bundle_name":"ES2002a_state0004","window_index":0},"Q1":"HESITATION"}
+```
+
+**YOU**
+
+```json
+{"bundle_name":"ES2002a_you0002","Q1":"A","Q2":"SUPPORT"}
+```
+
+**CONSENSUS**
+
+```json
+{"bundle_name":"ES2002a_consensus0009","Q1":"PSEUDO_CONSENSUS","Q2":"B"}
+```
+
+These are illustrative model predictions, not reference labels.
+
+For STATE, retain the original source-bundle name and `window_index` (0 or 1) in `metadata`. Both windows use `Q1` as the prediction key.
+
+### Step 4. Evaluate
+
+Run the official evaluator:
+
+```bash
+python evaluation/evaluate.py \
+  --gt data/state.jsonl \
+  --gt data/you.jsonl \
+  --gt data/consensus.jsonl \
+  --pred_dir predictions \
+  --out_dir results
+```
+
+The evaluator generates:
+
+```text
+results/overall_summary.csv
+```
+
+Each row corresponds to a model and prompting variant. For fair comparison, provide predictions for the complete benchmark and check the reported evaluation coverage.
+
+## 📈 Results
+
+<p align="center">
+  <img src="./assets/leaderboard.svg" width="100%" alt="MeetingToM main benchmark results">
+</p>
+
+*Task 3.2 accuracy is conditional on a correct Task 3.1 prediction. The human reference is protocol-informed and does not represent average human performance.*
+
+For detailed experimental results and further analyses, please refer to our [paper](https://aclanthology.org/2026.emnlp-main.586/).
+
+<details>
+<summary><b>Evaluation metrics</b></summary>
+
+| Task | Metrics |
+| :--- | :--- |
+| **STATE** | Accuracy, Macro-F1 |
+| **YOU** | Accuracy and Macro-F1 for Q1 and Q2 separately |
+| **CONSENSUS** | Q1 accuracy, conditional Q2 accuracy, two-step points accuracy |
+
+For CONSENSUS, the two-step scoring protocol awards:
+
+- **0 points:** Q1 is incorrect.
+- **1 point:** Q1 is correct, but Q2 is incorrect.
+- **2 points:** Both Q1 and Q2 are correct.
+
+The public evaluator was regression-tested against the original implementation across 52 common model/variant runs, with no differences in the public core metrics.
+
+</details>
+
+## 📚 Documentation
+
+| Resource | Description |
+| :--- | :--- |
+| [Annotation Guidelines](docs/annotation_guidelines.md) | Label definitions and annotation criteria |
+| [Generation Protocol](docs/generation_protocol.md) | Benchmark construction and quality control |
+| [Question Generation Prompts](prompts/question_generation.md) | Prompts used for question construction |
+| [Evaluation Prompts](prompts/evaluation.md) | Prompts used for model evaluation |
+| [Reconstruction Summary](metadata/reconstruction_summary.json) | Media specifications and layout |
+
+<details>
+<summary><b>Repository structure</b></summary>
 
 ```text
 MeetingToM/
-
-├── README.md
-├── LICENSE-CODE
-
-├── LICENSE-DATA
-
+├── assets/
+│   ├── teaser.png
+│   ├── task-overview.png
+│   └── leaderboard.svg
 ├── data/
 │   ├── state.jsonl
 │   ├── you.jsonl
 │   └── consensus.jsonl
-
 ├── metadata/
 │   ├── reconstruction.jsonl
 │   └── reconstruction_summary.json
-
 ├── scripts/
 │   ├── reconstruct.py
 │   └── build_mosaic.py
-
 ├── evaluation/
 │   └── evaluate.py
-
 ├── docs/
 │   ├── annotation_guidelines.md
 │   └── generation_protocol.md
-
-└── prompts/
-    ├── question_generation.md
-    └── evaluation.md
+├── prompts/
+│   ├── question_generation.md
+│   └── evaluation.md
+├── LICENSE-CODE
+├── LICENSE-DATA
+└── README.md
 ```
 
-The release is organized into the following components:
+</details>
 
-- `data/` contains the final benchmark annotations, including benchmark questions, answer options, and adjudicated reference labels.
+<a id="reconstruction-notes"></a>
+<details>
+<summary><b>Reconstruction notes</b></summary>
 
-- `metadata/` contains reconstruction specifications required to locally reproduce benchmark media from an authorized copy of the AMI Meeting Corpus.
-
-- `scripts/` contains utilities for benchmark media reconstruction and visual input preparation.
-
-- `evaluation/` contains the official benchmark evaluator.
-
-- `docs/` provides documentation describing annotation procedures and benchmark construction methodology.
-
-- `prompts/` provides the prompts used for benchmark question generation and model evaluation.
----
-
-## Documentation
-
-The MeetingToM release provides additional documentation describing benchmark construction, annotation procedures, and question generation.
-
-- [Annotation Guidelines](docs/annotation_guidelines.md)
-  Detailed annotation guidelines for the three benchmark tasks, including label definitions, decision criteria, annotation principles, and common edge cases.
-
-- [Generation Protocol](docs/generation_protocol.md)
-  Documentation of the benchmark construction process, including question formulation, annotation workflow, validation, and quality control procedures.
-
-- [Question Generation Prompts](prompts/question_generation.md)
-  Prompts used during benchmark question construction.
-
-- [Evaluation Prompts](prompts/evaluation.md)
-  Prompts used for model evaluation experiments.
-## Benchmark Data
-
-The final benchmark annotations are stored in:
-
-```text
-data/state.jsonl
-data/you.jsonl
-data/consensus.jsonl
-```
-
-The released files contain:
-
-- `data/state.jsonl`: **600 independent evaluation records**
-- `data/you.jsonl`: **300 evaluation records**
-- `data/consensus.jsonl`: **300 evaluation records**
-
-These JSONL files define the canonical MeetingToM benchmark annotations and are mirrored on Hugging Face for dataset access and Dataset Viewer support.
-
-Each record includes the benchmark question text and valid answer options under `questions`, while `answers` contains the adjudicated reference labels.
-
-### STATE Example
-
-```json
-{
-  "id": "state:ES2002a_state0004_w0",
-  "task": "state",
-  "bundle_name": "ES2002a_state0004_w0",
-  "source_bundle_name": "ES2002a_state0004",
-  "session_id": "ES2002a",
-  "window_index": 0,
-  "answers": {
-    "Q1": "COGNITIVE_CONFLICT"
-  },
-  "questions": {
-    "Q1": {
-      "text": "What is participant A's state in the given video?",
-      "options": [
-        "DISENGAGED_WITHDRAWAL",
-        "HESITATION",
-        "CONFUSED_BEWILDERMENT",
-        "COGNITIVE_CONFLICT",
-        "SUPPORTIVE_ENDORSEMENT",
-        "FOCUSED_LISTENING",
-        "ACTIVE_ENGAGEMENT"
-      ]
-    }
-  }
-}
-```
-
-### YOU Example
-
-```json
-{
-  "id": "you:ES2002a_you0002",
-  "task": "you",
-  "bundle_name": "ES2002a_you0002",
-  "session_id": "ES2002a",
-  "answers": {
-    "Q1": "MULTIPLE",
-    "Q2": "NEUTRAL"
-  },
-  "questions": {
-    "Q1": {
-      "text": "In this clip, when B says 'you' around 15.0s, who specifically is B referring to?",
-      "options": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "MULTIPLE",
-        "UNKNOWN"
-      ]
-    },
-    "Q2": {
-      "text": "What is MULTIPLE's attitude toward B's statement?",
-      "options": [
-        "SUPPORT",
-        "OPPOSE",
-        "NEUTRAL",
-        "UNCERTAIN"
-      ]
-    }
-  }
-}
-```
-
-### CONSENSUS Example
-
-```json
-{
-  "id": "consensus:ES2002a_consensus0009",
-  "task": "consensus",
-  "bundle_name": "ES2002a_consensus0009",
-  "session_id": "ES2002a",
-  "answers": {
-    "Q1": "TRUE_CONSENSUS",
-    "Q2": "NONE"
-  },
-  "questions": {
-    "Q1": {
-      "text": "What is the quality of group consensus at this moment?",
-      "options": [
-        "TRUE_CONSENSUS",
-        "PSEUDO_CONSENSUS",
-        "NO_CONSENSUS",
-        "UNCERTAIN"
-      ]
-    },
-    "Q2": {
-      "text": "If pseudo-consensus, who appears to have weak buy-in or hidden disagreement?",
-      "options": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "NONE"
-      ]
-    }
-  }
-}
-```
-
----
-
-## Data Integrity
-
-The final benchmark contains:
-
-```text
-Source bundles
-STATE         300
-YOU           300
-CONSENSUS     300
------------------
-Total         900
-
-Evaluation records
-STATE         600
-YOU           300
-CONSENSUS     300
------------------
-Total       1,200
-
-Gold answers
-STATE         600
-YOU           600
-CONSENSUS     600
------------------
-Total       1,800
-```
-
-Evaluation IDs were checked against the released reconstruction metadata:
-
-```text
-Evaluation records       1,200
-Unique evaluation IDs    1,200
-Reconstruction entries   1,200
-Missing reconstruction       0
-Extra reconstruction         0
-```
-
-Every released evaluation record therefore has exactly one corresponding reconstruction specification.
-
----
-
-## Reconstruction Metadata
-
-Because AMI media cannot be redistributed with MeetingToM, the repository includes:
-
-```text
-metadata/reconstruction.jsonl
-metadata/reconstruction_summary.json
-```
-
-`reconstruction.jsonl` provides the information required to reconstruct each evaluation record from an authorized local copy of the AMI Meeting Corpus.
-
-The reconstruction metadata is aligned one-to-one with the released evaluation records and contains information such as:
-
-- task,
-- benchmark bundle identity,
-- AMI session,
-- source time window,
-- required camera view,
-- participant/view mapping,
-- media construction parameters.
-
-The reconstruction metadata does **not** contain gold benchmark answers.
-
-`reconstruction_summary.json` provides a compact summary of the reconstruction specification and media layout.
-
----
-
-## Source Media
-
-MeetingToM is built from the **AMI Meeting Corpus**.
-
-MeetingToM does not distribute, mirror, or re-host AMI video or audio files.
-
-Users must obtain authorized access to AMI separately and use the source media in accordance with the applicable AMI terms.
-
-Aligned transcript context used in MeetingToM is derived from the official AMI manual annotations. MeetingToM does not redistribute AMI transcripts as a separate artifact. To reproduce transcript-conditioned inputs, users should obtain the AMI manual annotations from the official AMI Corpus release and align them to the released `session_id` and `source_window` fields.
-
-A typical local AMI layout expected by the reconstruction pipeline is:
+The reconstruction scripts expect an authorised local copy of AMI with a directory layout such as:
 
 ```text
 AMI_ROOT/
@@ -362,420 +256,62 @@ AMI_ROOT/
         ├── ES2002a.Closeup3.avi
         ├── ES2002a.Closeup4.avi
         └── ES2002a.Corner.avi
-```
 
-Meeting audio is expected separately, for example:
-
-```text
 AUDIO_ROOT/
 └── ES2002a.Mix-Headset.wav
 ```
 
-When both standard AMI camera files and `_orig` variants are present, the reconstruction scripts prefer the standard non-`_orig` files.
+| Task | Visual Input |
+| :--- | :--- |
+| STATE | Target participant close-up (first or last 5 seconds of the source window) |
+| YOU-Q1 | Corner camera view |
+| YOU-Q2 | 2×2 close-up mosaic |
+| CONSENSUS-Q1/Q2 | Same 2×2 close-up mosaic |
 
----
+The mosaic places Closeup1 and Closeup2 in the top row, and Closeup3 and Closeup4 in the bottom row.
 
-## Media Construction
+Session-specific participant mappings are provided in the reconstruction metadata. YOU and CONSENSUS questions within each record share the same temporal window.
 
-### STATE
+Audio is taken from the corresponding `Mix-Headset` recording. Standard camera files are preferred over `_orig` variants when both exist.
 
-Each released STATE record reconstructs one independent 5-second clip using the target participant's close-up view.
+All 1,200 evaluation records have unique IDs and matching reconstruction specifications. Representative reconstructed videos and audio were checked against the original benchmark media, subject to video re-encoding tolerance.
 
-Two records originate from each source bundle:
-
-- `window_index = 0`: first 5 seconds of the original source window.
-- `window_index = 1`: last 5 seconds of the original source window.
-- **Question:** the same `Q1` mental-state question for both records.
-- **Audio:** corresponding `Mix-Headset` audio.
-
-### YOU
-
-- **Q1:** AMI Corner view with `Mix-Headset` audio.
-- **Q2:** 2×2 close-up mosaic with `Mix-Headset` audio.
-- Q1 and Q2 share the same source time window and corresponding audio.
-
-### CONSENSUS
-
-- **Q1 and Q2:** same 2×2 close-up mosaic.
-- **Audio:** corresponding `Mix-Headset` audio.
-- Both questions share the same source time window.
-
----
-
-## Mosaic Layout
-
-For YOU-Q2 and CONSENSUS, the four close-up views are combined in the following fixed layout:
-
-```text
-+----------------+----------------+
-|    Closeup1    |    Closeup2    |
-|   top-left     |   top-right    |
-+----------------+----------------+
-|    Closeup3    |    Closeup4    |
-|  bottom-left   | bottom-right   |
-+----------------+----------------+
-```
-
-Participant identities associated with `Closeup1`–`Closeup4` vary across AMI sessions.
-
-The correct session-specific mapping is stored in the reconstruction metadata and is applied automatically during reconstruction.
-
----
-
-## Reconstruction
-
-The reconstruction utilities are:
-
-```text
-scripts/reconstruct.py
-scripts/build_mosaic.py
-```
-
-The reconstruction pipeline requires:
-
-- Python 3,
-- FFmpeg-compatible media tools,
-- an authorized local copy of the AMI Meeting Corpus,
-- the corresponding AMI `Mix-Headset` audio files where audio is required.
-
-To inspect the available options:
+For additional options:
 
 ```bash
 python scripts/reconstruct.py --help
-```
-
-and:
-
-```bash
 python scripts/build_mosaic.py --help
 ```
 
-The reconstruction scripts use:
+Reconstructed AMI-derived media should remain local.
 
-```text
-metadata/reconstruction.jsonl
-```
-
-as the public reconstruction specification.
-
-Reconstructed AMI-derived media should remain local and should not be redistributed as part of MeetingToM.
-
----
-
-## Reconstruction Reproducibility
-
-The public reconstruction pipeline was validated against representative benchmark media used during benchmark construction.
-
-Validation covered:
-
-- STATE,
-- YOU,
-- CONSENSUS.
-
-Representative reconstructed videos matched the canonical benchmark media within the expected tolerance introduced by video re-encoding.
-
-For validated audio-bearing samples, reconstructed audio matched the benchmark audio content.
-
-The released reconstruction metadata and scripts contain no internal project paths.
-
----
-
-# Evaluation
-
-The official evaluator is:
-
-```text
-evaluation/evaluate.py
-```
-
-It uses only the Python standard library and does not require `scikit-learn` or `pandas`.
-
-The released evaluator preserves the scoring semantics used in the benchmark experiments.
-
----
-
-## Running Evaluation
-
-From the repository root:
-
-```bash
-python evaluation/evaluate.py \
-  --gt data/state.jsonl \
-  --gt data/you.jsonl \
-  --gt data/consensus.jsonl \
-  --pred_dir /path/to/predictions \
-  --out_dir results
-```
-
-The evaluator detects STATE, YOU, and CONSENSUS prediction files from the prediction directory.
-
-The evaluator writes the aggregated result table to the directory specified by `--out_dir`:
-
-```text
-overall_summary.csv
-```
-
-Model predictions and experimental result files are not included in the public release.
-
----
-
-## Prediction Files
-
-Prediction JSONL files must preserve enough benchmark identity information for the evaluator to align outputs with the released gold data.
-
-Supported identity information includes fields such as:
-
-```text
-id
-bundle_name
-custom_id
-metadata
-```
-
-STATE predictions must additionally preserve the corresponding temporal-window identity.
-
-Model predictions must appear in actual model-output fields.
-
-The evaluator supports common output structures including fields and containers such as:
-
-```text
-answers
-prediction
-pred
-pred_label
-model_pred
-answer
-label
-output
-result
-parsed
-completion
-response
-choices
-generated_text
-output_text
-response_text
-```
-
-The evaluator deliberately does **not** interpret request prompts or metadata as predictions.
-
-Input-only records containing fields such as:
-
-```text
-messages
-prompt
-input
-metadata
-```
-
-without an actual model response should not be treated as prediction records.
-
-This prevents prompt text or answer-option text from being incorrectly parsed as a model prediction.
-
----
-
-## Evaluation Metrics
-
-The public output contains the following fields:
-
-```text
-model
-variant
-
-state_acc
-state_macro_f1
-
-you_q1_acc
-you_q1_macro_f1
-
-you_q2_acc
-you_q2_macro_f1
-
-cons_q1_acc
-cons_q2_cond_acc
-cons_points_acc
-```
-
-Confusion matrices, per-class diagnostic tables, and Micro-F1 are intentionally omitted from the public output.
-
----
-
-## STATE Metrics
-
-STATE reports:
-
-- **Accuracy**
-- **Macro-F1**
-
-STATE metrics are computed over the **600 independent STATE evaluation records**.
-
-Each record contains one benchmark question under `questions.Q1`, including its valid answer options, and one adjudicated reference label under `answers.Q1`. The original source-bundle and temporal-window identity are retained through `source_bundle_name` and `window_index`.
-
-The evaluator preserves the prediction convention used in the benchmark experiments: each STATE prediction is extracted from the model output's `Q1` field.
-
----
-
-## YOU Metrics
-
-YOU-Q1 and YOU-Q2 are evaluated separately.
-
-### YOU-Q1
-
-Reports:
-
-- Accuracy
-- Macro-F1
-
-### YOU-Q2
-
-Reports:
-
-- Accuracy
-- Macro-F1
-
-There is no conditional gating between YOU-Q1 and YOU-Q2.
-
----
-
-## CONSENSUS Metrics
-
-CONSENSUS uses a two-step scoring protocol.
-
-### Q1 Accuracy
-
-`cons_q1_acc` measures consensus-quality prediction accuracy.
-
-### Conditional Q2 Accuracy
-
-`cons_q2_cond_acc` evaluates Q2 only on instances where Q1 is predicted correctly.
-
-### Two-Step Points Accuracy
-
-`cons_points_acc` uses the following rule:
-
-```text
-Q1 incorrect
-→ 0 points
-
-Q1 correct, Q2 incorrect
-→ 1 point
-
-Q1 correct, Q2 correct
-→ 2 points
-```
-
-Q2 therefore earns a point only when Q1 is also correct.
-
-For an evaluated instance with both predictions available, the maximum score is 2 points.
-
----
-
-## Prediction Coverage
-
-The evaluator reports parsing and alignment statistics in the terminal.
-
-For fair comparison with reported benchmark results, predictions should be provided for the complete released evaluation set.
-
-Missing or unparseable predictions reduce evaluation coverage.
-
-Users should check aligned sample counts when comparing runs, particularly when predictions are incomplete.
-
----
-
-## Official Evaluation Output
-
-`overall_summary.csv` contains one row per model and prompting variant.
-
-Schema:
-
-```csv
-model,variant,state_acc,state_macro_f1,you_q1_acc,you_q1_macro_f1,you_q2_acc,you_q2_macro_f1,cons_q1_acc,cons_q2_cond_acc,cons_points_acc
-```
-
----
-
-## Evaluation Validation
-
-The public evaluator was regression-tested against the original benchmark evaluation implementation.
-
-Across the validated benchmark runs:
-
-```text
-52 common model/variant runs
-0 missing runs
-0 extra runs
-0 differences across the public core metrics
-```
-
-The public evaluator therefore preserves the benchmark's original scoring behavior while providing a cleaner release interface.
-
----
-
-## Reproducibility Principles
-
-MeetingToM separates benchmark annotations from source-media distribution.
-
-The release follows three principles:
-
-1. **Final benchmark annotations are released directly.**
-2. **AMI-derived media is not redistributed.**
-3. **Benchmark media can be reconstructed locally from authorized AMI data using the released metadata and scripts.**
-
-This design supports reproducibility while respecting the distribution conditions of the source corpus.
-
----
-
-## Paper
-
-**MeetingToM: Evaluating Multimodal LLMs on Theory-of-Mind Reasoning in Multi-Party Meetings**
-
-Authors:
-
-- Ziyi Wang
-- Yuhang Wu
-- Dongxu Piao
-- Xingyu Liu
-- Tianhui Zhou
-- Miao Liu
-
----
-
-## Citation
-
-If you use MeetingToM in your research, please cite the MeetingToM paper.
-
-```bibtex
-@article{wang2026meetingtom,
-  title   = {MeetingToM: Evaluating Multimodal LLMs on Theory-of-Mind Reasoning in Multi-Party Meetings},
-  author  = {Wang, Ziyi and Wu, Yuhang and Piao, Dongxu and Liu, Xingyu and Zhou, Tianhui and Liu, Miao},
-  journal = {arXiv preprint arXiv:2607.19235},
-  year    = {2026}
-}
-```
-
----
+</details>
 
 ## License
 
-The MeetingToM release uses separate licenses for code and benchmark data:
+- **Code:** [MIT License](LICENSE-CODE).
+- **Benchmark annotations and reconstruction metadata:** [CC BY 4.0](LICENSE-DATA).
 
-- The code in `scripts/` and `evaluation/` is released under the **MIT License**. See `LICENSE-CODE`.
-- The benchmark annotations in `data/` and reconstruction metadata in `metadata/` are released under the **Creative Commons Attribution 4.0 International (CC BY 4.0) License**. See `LICENSE-DATA`.
+These licenses apply only to materials released by the MeetingToM authors. AMI source media and annotations remain subject to the [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/) terms and are not covered by the MeetingToM licenses.
 
-These licenses apply only to materials released by the MeetingToM authors.
+We thank the creators and maintainers of the AMI Meeting Corpus.
 
-**AMI Meeting Corpus video and audio are not redistributed by MeetingToM and are not covered by either MeetingToM license.** Users must obtain authorized access to AMI separately and comply with the applicable AMI terms and conditions.
+For questions or issues, please use the [GitHub issue tracker](https://github.com/oliviaziyi/MeetingToM/issues).
 
----
+## Citation
 
-## Acknowledgements
+If you find MeetingToM useful in your research, please consider citing our work.
 
-MeetingToM builds on the **AMI Meeting Corpus**.
-
-We thank the creators and maintainers of AMI for making multi-party meeting data available to the research community.
-
----
-
-## Contact
-
-For questions about MeetingToM, benchmark reconstruction, or evaluation, please use the issue tracker associated with this repository.
+```bibtex
+@inproceedings{wang-etal-2026-meetingtom,
+  title     = {{MeetingToM}: Evaluating Multimodal {LLM}s on Theory-of-Mind Reasoning in Multi-Party Meetings},
+  author    = {Wang, Ziyi and Wu, Yuhang and Piao, Dongxu and Liu, Xingyu and Zhou, Tianhui and Liu, Miao},
+  booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing},
+  year      = {2026},
+  month     = oct,
+  address   = {Budapest, Hungary},
+  publisher = {Association for Computational Linguistics},
+  pages     = {13396--13422},
+  url       = {https://aclanthology.org/2026.emnlp-main.586/}
+}
+```
